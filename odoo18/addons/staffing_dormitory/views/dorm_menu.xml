@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Top Menu for Dormitory, we place it under Recruitment -->
+    <menuitem id="menu_staffing_dormitory_root" 
+              name="Dormitory" 
+              parent="hr_recruitment.menu_hr_recruitment_root" 
+              sequence="15"/>
+
+    <menuitem id="menu_dorm_waiting_list" 
+              name="Waiting List" 
+              parent="menu_staffing_dormitory_root" 
+              action="action_dorm_waiting_list" 
+              sequence="5"/>
+
+    <menuitem id="menu_dorm_room" 
+              name="Rooms" 
+              parent="menu_staffing_dormitory_root" 
+              action="action_dorm_room" 
+              sequence="10"/>
+              
+    <menuitem id="menu_dorm_area" 
+              name="Areas" 
+              parent="menu_staffing_dormitory_root" 
+              action="action_dorm_area" 
+              sequence="20"/>
+              
+    <menuitem id="menu_dorm_history" 
+              name="Allocation History" 
+              parent="menu_staffing_dormitory_root" 
+              action="action_dorm_history" 
+              sequence="30"/>
+</odoo>

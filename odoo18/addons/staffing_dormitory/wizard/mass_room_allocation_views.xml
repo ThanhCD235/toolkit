@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mass_room_allocation_form" model="ir.ui.view">
+        <field name="name">mass.room.allocation.form</field>
+        <field name="model">mass.room.allocation</field>
+        <field name="arch" type="xml">
+            <form string="Mass Room Allocation">
+                <group>
+                    <group>
+                        <field name="area_id"/>
+                        <field name="gender_filter" widget="radio"/>
+                        <field name="check_in_time"/>
+                    </group>
+                </group>
+                <notebook>
+                    <page string="Target Applicants">
+                        <field name="applicant_ids" widget="many2many">
+                            <list>
+                                <field name="partner_name"/>
+                                <field name="client_company_id"/>
+                                <field name="applicant_gender"/>
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+                <footer>
+                    <button string="Allocate Rooms" type="object" name="action_allocate_rooms" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="z"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mass_room_allocation" model="ir.actions.act_window">
+        <field name="name">Mass Room Allocation</field>
+        <field name="res_model">mass.room.allocation</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Contextual Action to call from Applicant list -->
+    <record id="action_server_mass_allocation" model="ir.actions.server">
+        <field name="name">Mass Auto-Allocate Rooms</field>
+        <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="binding_model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">
+action = {
+    'name': 'Mass Room Allocation',
+    'type': 'ir.actions.act_window',
+    'res_model': 'mass.room.allocation',
+    'view_mode': 'form',
+    'target': 'new',
+    'context': {
+        'default_applicant_ids': records.ids,
+    }
+}
+        </field>
+    </record>
+</odoo>

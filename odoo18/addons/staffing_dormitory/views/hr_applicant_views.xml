@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- hr.applicant form inheritance -->
+    <record id="view_hr_applicant_form_inherit_staffing" model="ir.ui.view">
+        <field name="name">hr.applicant.form.inherit.staffing</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Add Client Company & Gender -->
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="client_company_id"/>
+                <field name="applicant_gender" widget="radio"/>
+            </xpath>
+            
+            <!-- Add Dormitory info to notebook if it exists, otherwise add a new page -->
+            <xpath expr="//sheet" position="inside">
+                <notebook>
+                    <page string="Dormitory Assignment">
+                        <group>
+                            <group>
+                                <field name="selected_dorm_id"/>
+                                <field name="room_id" context="{'default_area_id': selected_dorm_id}"/>
+                            </group>
+                        </group>
+                        <separator string="Dormitory History Log"/>
+                        <field name="dorm_history_ids" readonly="1">
+                            <list>
+                                <field name="area_id"/>
+                                <field name="room_id"/>
+                                <field name="check_in_date"/>
+                                <field name="check_out_date"/>
+                                <field name="status"/>
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+    
+    <!-- Applicant Pivot for Reporting -->
+    <record id="hr_applicant_view_pivot_staffing" model="ir.ui.view">
+        <field name="name">hr.applicant.pivot.staffing</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_pivot"/>
+        <field name="arch" type="xml">
+            <!-- Allows grouping by Client Company and Area -->
+            <field name="stage_id" position="after">
+                <field name="client_company_id" type="row"/>
+                <field name="selected_dorm_id" type="row"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Applicant Search View Inheritance -->
+    <record id="hr_applicant_view_search_staffing" model="ir.ui.view">
+        <field name="name">hr.applicant.view.search.inherit.staffing</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_search_bis"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='stage']" position="after">
+                <filter string="Client Company" name="groupby_client" context="{'group_by':'client_company_id'}"/>
+                <filter string="Dormitory Area" name="groupby_dorm" context="{'group_by':'selected_dorm_id'}"/>
+                <filter string="Waiting for Room" name="no_room" domain="[('room_id','=',False), ('selected_dorm_id','!=',False)]"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

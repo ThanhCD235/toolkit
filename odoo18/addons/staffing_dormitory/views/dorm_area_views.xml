@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dorm_area_tree" model="ir.ui.view">
+        <field name="name">dorm.area.tree</field>
+        <field name="model">dorm.area</field>
+        <field name="arch" type="xml">
+            <list string="Dormitory Areas">
+                <field name="name"/>
+                <field name="description"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dorm_area_form" model="ir.ui.view">
+        <field name="name">dorm.area.form</field>
+        <field name="model">dorm.area</field>
+        <field name="arch" type="xml">
+            <form string="Dormitory Area">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="E.g., Bắc Ninh Dorm"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="description"/>
+                    </group>
+                    <notebook>
+                        <page string="Rooms">
+                            <field name="room_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="gender"/>
+                                    <field name="capacity"/>
+                                    <field name="occupancy"/>
+                                    <field name="status" widget="badge" 
+                                           decoration-success="status == 'empty'" 
+                                           decoration-warning="status == 'partial'" 
+                                           decoration-danger="status == 'full'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_dorm_area" model="ir.actions.act_window">
+        <field name="name">Dormitory Areas</field>
+        <field name="res_model">dorm.area</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_dorm_area,dorm.area.user,model_dorm_area,hr_recruitment.group_hr_recruitment_user,1,1,1,1
+access_dorm_room,dorm.room.user,model_dorm_room,hr_recruitment.group_hr_recruitment_user,1,1,1,1
+access_dorm_history,dorm.history.user,model_dorm_history,hr_recruitment.group_hr_recruitment_user,1,1,1,1
+access_mass_room_allocation,mass.room.allocation.user,model_mass_room_allocation,hr_recruitment.group_hr_recruitment_user,1,1,1,1
+access_mass_area_assignment,mass.area.assignment.user,model_mass_area_assignment,hr_recruitment.group_hr_recruitment_user,1,1,1,1

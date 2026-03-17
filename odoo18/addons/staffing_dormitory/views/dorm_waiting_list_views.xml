@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Waiting List Action -->
+    <record id="action_dorm_waiting_list" model="ir.actions.act_window">
+        <field name="name">Waiting List for Rooms</field>
+        <field name="res_model">hr.applicant</field>
+        <field name="view_mode">list,form,pivot</field>
+        <!-- Filter applicants who have an area but do not have a room -->
+        <field name="domain">[('selected_dorm_id', '!=', False), ('room_id', '=', False)]</field>
+        <!-- Default group by Dormitory Area -->
+        <field name="context">{'search_default_groupby_dorm': 1}</field>
+    </record>
+</odoo>

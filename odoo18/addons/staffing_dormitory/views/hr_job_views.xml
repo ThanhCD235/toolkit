@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- hr.job form inheritance -->
+    <record id="view_hr_job_form_inherit_staffing" model="ir.ui.view">
+        <field name="name">hr.job.form.inherit.staffing</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr.view_hr_job_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='department_id']" position="after">
+                <field name="client_company_id" options="{'no_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- hr.job list view inheritance -->
+    <record id="view_hr_job_tree_inherit_staffing" model="ir.ui.view">
+        <field name="name">hr.job.list.inherit.staffing</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr.view_hr_job_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='department_id']" position="after">
+                <field name="client_company_id" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

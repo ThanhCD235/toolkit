@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- History Tree View -->
+    <record id="view_dorm_history_tree" model="ir.ui.view">
+        <field name="name">dorm.history.tree</field>
+        <field name="model">dorm.history</field>
+        <field name="arch" type="xml">
+            <list string="Dormitory History" create="false" edit="false">
+                <field name="applicant_id"/>
+                <field name="area_id"/>
+                <field name="room_id"/>
+                <field name="check_in_date"/>
+                <field name="check_out_date"/>
+                <field name="status" widget="badge" 
+                       decoration-success="status == 'active'" 
+                       decoration-muted="status == 'closed'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- History Search View -->
+    <record id="view_dorm_history_search" model="ir.ui.view">
+        <field name="name">dorm.history.search</field>
+        <field name="model">dorm.history</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="applicant_id"/>
+                <field name="room_id"/>
+                <field name="area_id"/>
+                <filter string="Active Allocations" name="active" domain="[('status', '=', 'active')]"/>
+                <filter string="Closed History" name="closed" domain="[('status', '=', 'closed')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Applicant" name="applicant_groupby" context="{'group_by':'applicant_id'}"/>
+                    <filter string="Room" name="room_groupby" context="{'group_by':'room_id'}"/>
+                    <filter string="Area" name="area_groupby" context="{'group_by':'area_id'}"/>
+                    <filter string="Status" name="status_groupby" context="{'group_by':'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_dorm_history" model="ir.actions.act_window">
+        <field name="name">Dormitory Allocation History</field>
+        <field name="res_model">dorm.history</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="context">{'search_default_active': 1}</field>
+    </record>
+</odoo>
